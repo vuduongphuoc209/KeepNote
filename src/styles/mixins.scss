@@ -1,0 +1,32 @@
+@mixin flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@mixin flex-between {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+@mixin card {
+    background: #ffffff;
+    border: 1px solid #eaecf2;
+    border-radius: 16px;
+    box-shadow: 0 2px 10px rgba(25, 35, 70, 0.04);
+}
+
+@mixin responsive($breakpoint) {
+    @if $breakpoint == tablet {
+        @media (max-width: 1024px) {
+            @content;
+        }
+    }
+
+    @if $breakpoint == mobile {
+        @media (max-width: 640px) {
+            @content;
+        }
+    }
+}

@@ -1,0 +1,195 @@
+@use "../../../styles/variables" as *;
+
+.sidebar {
+    width: $sidebar-width;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 28px 18px;
+    background: $color-bg;
+    border-right: 1px solid $color-border;
+    box-shadow: 2px 0 12px rgba(25, 35, 70, 0.035);
+    z-index: 10;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    font-size: 21px;
+    font-weight: 700;
+    margin-bottom: 36px;
+}
+
+.logoIcon {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    background: $color-primary;
+    color: white;
+    box-shadow: 0 3px 8px rgba(25, 35, 70, 0.1);
+}
+
+.logoText {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+
+    strong {
+        font-size: 20px;
+        font-weight: 700;
+    }
+
+    span {
+        margin-top: 3px;
+        color: $color-text-secondary;
+        font-size: 12px;
+        font-weight: 400;
+        white-space: nowrap;
+    }
+}
+
+.createButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 13px;
+    border-radius: 9px;
+    background: $color-primary;
+    color: white;
+    font-weight: 600;
+    transition: $transition;
+
+    &:hover {
+        background: $color-primary-hover;
+        transform: translateY(-1px);
+        box-shadow: 0 5px 12px rgba(25, 35, 70, 0.15);
+    }
+
+    &:active {
+        transform: translateY(0);
+    }
+}
+
+.menu {
+    margin-top: 36px;
+}
+
+.menuLabel {
+    margin: 0 0 12px 10px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: $color-text-secondary;
+}
+
+.menuItem {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    margin-bottom: 5px;
+    border-radius: 9px;
+    color: $color-text-secondary;
+    text-align: left;
+    transition: $transition;
+
+    &:hover {
+        background: var(--surface-hover);
+        color: $color-text;
+    }
+}
+
+.active {
+    background: var(--surface-hover);
+    color: $color-text;
+    font-weight: 600;
+}
+
+.sidebarBottom {
+    margin-top: auto;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 15px 4px 0;
+    margin-top: 18px;
+    border-top: 1px solid $color-border;
+}
+
+.avatar {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--surface-hover);
+    color: $color-primary;
+    border-radius: 50%;
+    font-weight: 700;
+}
+
+.profileInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+
+    strong {
+        font-size: 12px;
+    }
+
+    span {
+        font-size: 10px;
+        color: $color-text-secondary;
+    }
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        width: 70px;
+        padding: 20px 10px;
+    }
+
+    .logo {
+        justify-content: center;
+        margin-bottom: 28px;
+    }
+
+    .logoText {
+        display: none;
+    }
+
+    .createButton {
+        padding: 12px 0;
+        font-size: 0;
+
+        svg {
+            flex-shrink: 0;
+        }
+    }
+
+    .menuLabel,
+    .menuItem span,
+    .profileInfo {
+        display: none;
+    }
+
+    .menuItem {
+        justify-content: center;
+        padding: 13px 0;
+    }
+
+    .profile {
+        justify-content: center;
+    }
+}

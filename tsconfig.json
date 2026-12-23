@@ -29,6 +29,6 @@
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
     "**/*.mts"
-  ],
+, "../backend/src/config/env.ts", "../backend/src/modules/note/note.validation.ts", "../backend/src/modules/note/note.types.ts", "../backend/src/modules/note/note.service.ts", "../backend/src/modules/note/note.route.ts", "../backend/src/modules/note/note.controller.ts", "../backend/src/middlewares/validate.middleware.ts", "../backend/src/middlewares/not-found.middleware.ts", "../backend/src/middlewares/error.middleware.ts"  ],
   "exclude": ["node_modules"]
 }

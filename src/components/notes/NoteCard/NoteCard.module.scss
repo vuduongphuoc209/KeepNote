@@ -1,0 +1,222 @@
+@use "../../../styles/variables" as *;
+
+.card {
+    break-inside: avoid;
+    margin: 0 0 16px;
+    min-height: 124px;
+    display: flex;
+    flex-direction: column;
+    padding: 12px 14px;
+    border: 1px solid rgba(60, 64, 67, 0.14);
+    border-radius: 12px;
+    box-shadow: 0 1px 2px rgba(25, 35, 70, 0.06);
+    cursor: pointer;
+    transition:
+        box-shadow 0.18s ease,
+        transform 0.18s ease;
+
+    &:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 3px 8px rgba(25, 35, 70, 0.14);
+    }
+
+    &:hover .footer,
+    &:focus-within .footer {
+        opacity: 1;
+    }
+
+    &:hover .iconButton,
+    &:focus-within .iconButton {
+        opacity: 1;
+    }
+}
+
+.top,
+.footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.top {
+    min-height: 28px;
+}
+
+.topActions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.pin {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: #7a5d18;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.iconButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    color: #777d8d;
+    opacity: 0;
+    transition: $transition;
+
+    &:hover {
+        background: rgba(255, 255, 255, 0.55);
+        color: $color-primary;
+    }
+}
+
+.activeAction {
+    color: $color-primary;
+    opacity: 1;
+}
+
+.content {
+    flex: 1;
+    padding-top: 3px;
+
+    h3 {
+        margin-bottom: 6px;
+        font-size: 16px;
+        font-weight: 600;
+        color: #252839;
+    }
+
+    p {
+        color: #626879;
+        font-size: 14px;
+        line-height: 1.55;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 7;
+        overflow: hidden;
+    }
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 10px 0 0;
+
+    span {
+        padding: 5px 9px;
+        background: rgba(255, 255, 255, 0.55);
+        border-radius: 12px;
+        font-size: 10px;
+        color: #626879;
+    }
+}
+
+.footer {
+    margin-top: 10px;
+    padding-top: 5px;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+
+    > span {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 11px;
+        color: #777d8d;
+    }
+}
+
+.menuWrapper {
+    position: relative;
+}
+
+.dropdown {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 8px);
+    z-index: 20;
+
+    display: flex;
+    flex-direction: column;
+    min-width: 190px;
+    padding: 6px;
+
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    animation: dropdownIn 0.14s ease-out;
+
+    button {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        padding: 10px;
+        border: none;
+        border-radius: 6px;
+        background: transparent;
+        color: #374151;
+        font-size: 13px;
+        text-align: left;
+        cursor: pointer;
+
+        &:hover {
+            background: #f3f4f6;
+        }
+    }
+
+    .dangerAction {
+        color: #dc2626;
+
+        &:hover {
+            background: #fef2f2;
+        }
+    }
+}
+
+@keyframes dropdownIn {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+:global([data-theme="dark"]) .dropdown {
+    background: $color-surface;
+    border-color: $color-border;
+
+    button {
+        color: $color-text;
+
+        &:hover {
+            background: $color-bg;
+        }
+    }
+
+    .dangerAction {
+        color: $color-danger;
+
+        &:hover {
+            background: rgba(239, 68, 68, 0.12);
+        }
+    }
+}
+
+@media (hover: none) {
+    .footer,
+    .iconButton {
+        opacity: 1;
+    }
+}

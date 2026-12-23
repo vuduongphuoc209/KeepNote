@@ -1,0 +1,88 @@
+import { Note } from "@/types/note.type";
+
+export const mockNotes: Note[] = [
+    {
+        _id: "1",
+        title: "Ý tưởng dự án Note App",
+        content:
+            "Xây dựng một ứng dụng ghi chú đơn giản, hiện đại và dễ sử dụng. Sử dụng Next.js, Express.js và MongoDB Atlas.",
+        color: "#FFF3D9",
+        tags: ["Project", "Ideas"],
+        isPinned: true,
+        isFavorite: true,
+        isArchived: false,
+        isDeleted: false,
+        createdAt: "2026-12-08T10:00:00.000Z",
+        updatedAt: "2026-12-09T08:00:00.000Z",
+    },
+    {
+        _id: "2",
+        title: "Học TypeScript",
+        content:
+            "Ôn tập Interface, Type, Generic, Utility Types và cách sử dụng TypeScript trong React.",
+        color: "#E8F1FF",
+        tags: ["Learning"],
+        isPinned: false,
+        isFavorite: false,
+        isArchived: false,
+        isDeleted: false,
+        createdAt: "2026-12-07T10:00:00.000Z",
+        updatedAt: "2026-12-08T10:00:00.000Z",
+    },
+    {
+        _id: "3",
+        title: "Danh sách công việc",
+        content:
+            "Hoàn thiện giao diện Dashboard.\nXây dựng API CRUD.\nKết nối MongoDB.",
+        color: "#FCE8EF",
+        tags: ["Work", "Todo"],
+        isPinned: false,
+        isFavorite: false,
+        isArchived: false,
+        isDeleted: false,
+        createdAt: "2026-12-06T10:00:00.000Z",
+        updatedAt: "2026-12-07T10:00:00.000Z",
+    },
+    {
+        _id: "4",
+        title: "Ý tưởng thiết kế",
+        content:
+            "Giao diện tối giản, màu sắc nhẹ nhàng, khoảng trắng hợp lý và typography dễ đọc.",
+        color: "#E7F6EC",
+        tags: ["Design"],
+        isPinned: false,
+        isFavorite: true,
+        isArchived: false,
+        isDeleted: false,
+        createdAt: "2026-12-05T10:00:00.000Z",
+        updatedAt: "2026-12-06T10:00:00.000Z",
+    },
+    {
+        _id: "5",
+        title: "Tài liệu tham khảo",
+        content:
+            "Next.js documentation, React documentation, MongoDB documentation.",
+        color: "#F0EAFE",
+        tags: ["Resources"],
+        isPinned: false,
+        isFavorite: false,
+        isArchived: false,
+        isDeleted: false,
+        createdAt: "2026-12-04T10:00:00.000Z",
+        updatedAt: "2026-12-05T10:00:00.000Z",
+    },
+    {
+        _id: "6",
+        title: "Ghi chú cá nhân",
+        content:
+            "Những suy nghĩ, cảm xúc và trải nghiệm cá nhân trong cuộc sống hàng ngày.",
+        color: "#FFF3D9",
+        tags: ["Personal"],
+        isPinned: false,
+        isFavorite: false,
+        isArchived: true,
+        isDeleted: false,
+        createdAt: "2026-12-03T10:00:00.000Z",
+        updatedAt: "2026-12-04T10:00:00.000Z",
+    },
+];

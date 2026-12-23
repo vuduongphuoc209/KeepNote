@@ -1,0 +1,71 @@
+@use "../styles/reset";
+@use "../styles/variables" as *;
+
+:root {
+    color-scheme: light;
+    --color-primary: #ff80f0;
+    --color-primary-hover: #e7abfd;
+    --color-bg: #f2f4f7;
+    --color-surface: #ffffff;
+    --color-border: #dde2ea;
+    --color-text: #000000;
+    --color-text-secondary: #737b8c;
+    --surface-hover: #e5eaf2;
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --color-primary: #ff80f0;
+    --color-primary-hover: #e7abfd;
+    --color-bg: #171a1a;
+    --color-surface: #252827;
+    --color-border: #383c3d;
+    --color-text: #ffffff;
+    --color-text-secondary: #aaa9a1;
+    --surface-hover: #2f3134;
+}
+body {
+    background: $color-bg;
+    color: $color-text;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+button {
+    border: none;
+    background: transparent;
+    transition:
+        color 0.18s ease,
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        box-shadow 0.18s ease,
+        transform 0.18s ease;
+}
+
+input,
+textarea {
+    outline: none;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid $color-primary;
+    outline-offset: 2px;
+}
+
+::selection {
+    background: var(--color-primary);
+    color: var(--color-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

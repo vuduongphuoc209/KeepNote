@@ -1,0 +1,59 @@
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    transition: color 0.2s ease;
+}
+
+.indicator {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 17px;
+    height: 17px;
+
+    font-size: 15px;
+}
+
+.idle {
+    color: #9ca3af;
+}
+
+.saving {
+    color: #64748b;
+
+    .indicator {
+        animation: rotate 1s linear infinite;
+    }
+}
+
+.saved {
+    color: #16a34a;
+}
+
+.error {
+    color: #dc2626;
+
+    button {
+        padding: 3px 8px;
+
+        color: inherit;
+        background: transparent;
+
+        border: 1px solid currentColor;
+        border-radius: 0;
+
+        cursor: pointer;
+    }
+}
+
+@keyframes rotate {
+    to {
+        transform: rotate(360deg);
+    }
+}
